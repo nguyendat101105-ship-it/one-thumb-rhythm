@@ -1,0 +1,21 @@
+{
+  "name": "one-thumb-rhythm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One-Thumb Rhythm Runner — HTML5 game cho YouTube Playables",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "zip": "cd dist && zip -r ../one-thumb-rhythm.zip . -x '*.map' && cd .."
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  }
+}

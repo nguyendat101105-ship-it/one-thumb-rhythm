@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>One-Thumb Rhythm Runner</title>
+
+    <!--
+      QUAN TRỌNG: YouTube Playables SDK bắt buộc phải load TRƯỚC game code.
+      Khi submit lên Playables, uncomment dòng dưới. Trong dev local, script này 404
+      là chuyện bình thường — LocalAdapter sẽ chạy fallback.
+    -->
+    <!-- <script src="https://www.youtube.com/game_api/v1"></script> -->
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0e27;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #game {
+        width: 100%;
+        height: 100%;
+      }
+      /* Splash để tránh flash trắng trước khi Phaser boot */
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 18px;
+        letter-spacing: 2px;
+        background: #0a0e27;
+        z-index: 10;
+        transition: opacity 0.3s ease;
+      }
+      #splash.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash">LOADING...</div>
+    <div id="game"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
